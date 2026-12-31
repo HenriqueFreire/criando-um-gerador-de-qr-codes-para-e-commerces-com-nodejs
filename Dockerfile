@@ -3,6 +3,9 @@ FROM node:26-alpine
 WORKDIR /app
 
 COPY package*.json ./
-COPY src ./src
+RUN npm ci --omit=dev
 
-CMD ["node", "src/index.js"]
+COPY src ./src
+COPY .env.example ./.env
+
+CMD ["node", "--env-file=.env", "src/index.js"]
