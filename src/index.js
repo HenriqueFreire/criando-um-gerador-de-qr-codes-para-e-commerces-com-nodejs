@@ -1,11 +1,16 @@
 import prompt from "prompt";
 
-import mainPrompt from "./prompts/prompt-main.js";
+import promptSchemaMain from "./prompts-schema/schema-main.js";
 import createQRCode from "./services/qr-code/create.js";
 import createPassword from "./services/password/create.js";
 
 async function main() {
-  prompt.get(mainPrompt, async (err, choice) => {
+  prompt.get(promptSchemaMain, async (err, choice) => {
+    if (err) {
+      console.log(err);
+      return;
+    }
+
     if (choice.select == 1) await createQRCode();
     if (choice.select == 2) await createPassword();
   });
